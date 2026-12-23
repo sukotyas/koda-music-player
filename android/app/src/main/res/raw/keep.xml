@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The notification icon is only named in Dart (lib/koda.dart), so release
-     builds would remove it as unused. -->
+<!-- Release builds remove resources that no Java or Kotlin code uses. These
+     are only named in Dart: the notification's icon (lib/koda.dart) and the
+     audio_service plugin's play, pause and skip buttons. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_notification" />
+    tools:keep="@drawable/ic_notification,@drawable/audio_service_*" />

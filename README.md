@@ -67,6 +67,9 @@ command below:
 - **Android:** release builds are signed with this computer's debug key. That is
   fine for family, but updates only install over the old version when they are
   built on the same computer.
+- **Sharing a build:** builds record the path of the folder they were made in,
+  which can include your username. Build from a copy in a neutral folder, such as
+  `/tmp/koda`, to leave it out.
 - **iPhone:** on hold. The project is set up for it, but it has never been built
   or tested. To try, open `ios/Runner.xcworkspace` in Xcode, choose your team
   under Signing & Capabilities, connect the iPhone and run
