@@ -1,0 +1,35 @@
+name: koda
+description: A music player for a public folder of .m4a files. No account needed.
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
+  # 7.1 and later only compile with Xcode 26.
+  connectivity_plus: '>=7.0.0 <7.1.0'
+  crypto: ^3.0.8
+  cupertino_ui: ^1.1.8
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  html: ^0.15.8
+  http: ^1.7.0
+  just_audio: ^0.10.6
+  material_ui: ^1.1.0
+  path: ^1.9.1
+  path_provider: ^2.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+  just_audio_platform_interface: ^4.6.0
+
+flutter:
+  uses-material-design: true
