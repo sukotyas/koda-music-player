@@ -67,10 +67,10 @@ command below:
 - **Android:** release builds are signed with this computer's debug key. That is
   fine for family, but updates only install over the old version when they are
   built on the same computer.
-- **Sharing a build:** an APK records the path of the folder it was made in,
-  which can include your username. Build it from a copy in a neutral folder, such
-  as `/tmp/koda`, to leave that out. A Mac app also records where Flutter keeps
-  its packages, so it contains your username either way.
+- **Sharing a build:** an APK records the path of the folder it was made in, and
+  a Mac app the path of Flutter's package folder. Both can include your username.
+  To leave it out, build from a copy of the project in a neutral folder, such as
+  `/tmp/koda`, and put `PUB_CACHE=/tmp/koda-packages` before the build command.
 - **iPhone:** on hold. The project is set up for it, but it has never been built
   or tested. To try, open `ios/Runner.xcworkspace` in Xcode, choose your team
   under Signing & Capabilities, connect the iPhone and run
