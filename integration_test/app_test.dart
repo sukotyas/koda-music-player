@@ -15,6 +15,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:koda/data/network.dart';
 import 'package:koda/koda.dart';
 import 'package:koda/library/song.dart';
+import 'package:koda/player/audio_engine.dart';
 import 'package:koda/player/play_queue.dart';
 import 'package:koda/ui/app.dart';
 import 'package:koda/ui/widgets/song_tile.dart';
@@ -28,6 +29,7 @@ const _source = 'http://$_host:8787/nginx/';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  prepareAudioEngine();
   late Directory folder;
   late Network network;
   late Koda koda;
@@ -220,6 +222,33 @@ void main() {
     await koda.player.next();
     await untilHeard('Salt');
   });
+
+  test(
+    'songs that are gone, or a server that is, stop with a message',
+    () async {
+      await loadLibrary();
+      Future<void> expectMessage(String fileName) async {
+        final song = Song.fromFileName(fileName);
+        final message = koda.player.messages.first;
+        await koda.player.playSongs([song], start: 0);
+        expect(
+          await message.timeout(const Duration(seconds: 15)),
+          "Couldn't play “${song.title}”.",
+        );
+        expect(koda.player.playing, isFalse);
+      }
+
+      await expectMessage('Nobody_Gone.m4a');
+      await expectMessage("Nobody_Isn't 100% Hér #4?.m4a");
+      await expectMessage('森田 遥_消えた歌.m4a');
+      koda.settings.sourceUrl = Uri.parse('http://$_host:1/');
+      await expectMessage('Nobody_Unreachable.m4a');
+
+      koda.settings.sourceUrl = Uri.parse(_source);
+      await koda.player.playSongs(songs(['Salt']), start: 0);
+      await untilHeard('Salt');
+    },
+  );
 
   test('odd filenames play', () async {
     await loadLibrary();

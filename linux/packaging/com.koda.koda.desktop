@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Koda
+Comment=Play music from a public web folder
+Exec=koda
+Icon=com.koda.koda
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.koda.koda
+Categories=AudioVideo;Audio;Player;
+Keywords=music;songs;player;playlist;m4a;

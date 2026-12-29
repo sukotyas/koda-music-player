@@ -1,7 +1,25 @@
 # Koda
 
-A music player for Android and Mac that plays `.m4a` files straight from
+A music player for Android, Mac and Linux that plays `.m4a` files straight from
 a public web folder. No account, no server software of its own.
+
+## Installing
+
+Download the file for your device from the
+[latest release](../../releases/latest):
+
+| For                                      | File   | How |
+| ---------------------------------------- | ------ | --- |
+| Android 7.0 or newer                     | `.apk` | Open it on the phone, and allow installing from this source when Android asks. |
+| macOS 12 or newer                        | `.dmg` | Drag Koda into Applications. The first time, macOS blocks it: choose **Open Anyway** in System Settings > Privacy & Security. |
+| Ubuntu 22.04, Mint 21, Debian 12 or newer | `.deb` | Double-click it, or run `sudo apt install ./Koda-*.deb`. |
+| Fedora                                   | `.rpm` | Run `sudo dnf install ./Koda-*.rpm`. Not tested on Fedora yet. |
+
+The Linux files are for 64-bit Intel and AMD computers. To update, install the
+newer file the same way. Playlists, likes and downloads stay.
+
+Koda comes without any music. The first time it opens, it asks for the web
+address of your own folder.
 
 ## Naming songs
 
@@ -49,8 +67,7 @@ Options +Indexes
 Files must contain AAC audio. Apple Lossless also uses `.m4a`, but many Android
 phones can't play it.
 
-Koda comes without any music. It asks for a folder address the first time it
-opens. To build a copy with an address already filled in, add this to any
+To build a copy of Koda with an address already filled in, add this to any
 command below:
 
 ```
@@ -63,14 +80,20 @@ command below:
 | ------- | ----------------------------- | ------ |
 | Mac     | `flutter build macos`         | `build/macos/Build/Products/Release/Koda.app` |
 | Android | `flutter build apk`           | `build/app/outputs/flutter-apk/app-release.apk` |
+| Linux   | `tool/build_linux.sh`         | `build/Koda-<version>.deb` and `build/Koda-<version>.rpm` |
 
 - **Android:** release builds are signed with this computer's debug key. That is
   fine for family, but updates only install over the old version when they are
   built on the same computer.
+- **Linux:** the script needs Docker, because Linux apps can only be built on
+  Linux. Its first run downloads about 600 MB. On a Linux computer,
+  `flutter build linux` and then `linux/packaging/package.sh` does the same
+  without Docker.
 - **Sharing a build:** an APK records the path of the folder it was made in, and
   a Mac app the path of Flutter's package folder. Both can include your username.
   To leave it out, build from a copy of the project in a neutral folder, such as
   `/tmp/koda`, and put `PUB_CACHE=/tmp/koda-packages` before the build command.
+  The Linux script already works that way.
 - **iPhone:** on hold. The project is set up for it, but it has never been built
   or tested. To try, open `ios/Runner.xcworkspace` in Xcode, choose your team
   under Signing & Capabilities, connect the iPhone and run

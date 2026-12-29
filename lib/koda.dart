@@ -75,15 +75,15 @@ class Koda {
 
   /// Sets up background playback and the system's media controls.
   Future<void> connectMediaControls(Directory artFolder) async {
-    final supported = Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
-    if (!supported) return;
+    if (Platform.isWindows) return;
     final session = await AudioSession.instance;
     await session.configure(const AudioSessionConfiguration.music());
     await AudioService.init(
       builder: () => MediaControls(player, artFolder),
-      config: const AudioServiceConfig(
+      config: AudioServiceConfig(
         androidNotificationChannelId: 'com.koda.koda.playback',
-        androidNotificationChannelName: 'Playback',
+        // Linux shows this as the name of the player.
+        androidNotificationChannelName: Platform.isLinux ? 'Koda' : 'Playback',
         androidNotificationIcon: 'drawable/ic_notification',
         androidNotificationOngoing: true,
       ),

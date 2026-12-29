@@ -27,7 +27,13 @@ class Network extends ChangeNotifier {
     if (connectivity == null) return;
     _changes = connectivity.onConnectivityChanged.listen(update);
     try {
-      update(await connectivity.checkConnectivity());
+      // On Linux the answer can stay away forever, and Koda waits for this
+      // before it opens.
+      update(
+        await connectivity.checkConnectivity().timeout(
+          const Duration(seconds: 2),
+        ),
+      );
     } on Exception {
       // Unknown: carry on as if online, and let requests fail by themselves.
     }

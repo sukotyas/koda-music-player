@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
@@ -225,7 +226,7 @@ class KodaPlayer extends ChangeNotifier {
     _engine = [(entry: entry, uri: uri)];
     _engineIndex = 0;
     try {
-      await _audio.setAudioSources([AudioSource.uri(uri)]);
+      await _open(uri);
     } on PlayerInterruptedException {
       return;
     } on Exception {
@@ -238,6 +239,25 @@ class KodaPlayer extends ChangeNotifier {
     unawaited(_audio.play());
     _changed();
     _prepareFollowing();
+  }
+
+  /// Puts only [uri] in the engine. Throws when it can't be played.
+  Future<void> _open(Uri uri) async {
+    final opened = _audio.setAudioSources([AudioSource.uri(uri)]);
+    if (!Platform.isLinux) {
+      await opened;
+      return;
+    }
+    // On Linux, opening a broken song never finishes. It only reports an error.
+    final failed = Completer<void>();
+    final errors = _audio.errorStream.listen((error) {
+      if (!failed.isCompleted) failed.completeError(error);
+    });
+    try {
+      await Future.any([opened, failed.future]);
+    } finally {
+      await errors.cancel();
+    }
   }
 
   /// Hands the engine the song after the current one, replacing whatever it

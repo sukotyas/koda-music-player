@@ -81,6 +81,10 @@ void main() {
       await save('$mac/app_icon_$side.png', side, _Shape.rounded);
     }
 
+    for (final side in [16, 24, 32, 48, 64, 128, 256, 512]) {
+      await save('linux/packaging/icons/$side.png', side, _Shape.rounded);
+    }
+
     const android = 'android/app/src/main/res';
     const densities = {
       'mdpi': 1.0,
