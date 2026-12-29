@@ -56,6 +56,7 @@ class KodaPlayer extends ChangeNotifier {
   bool _countedAsStarted = false;
   bool _countedAsListened = false;
   Future<void> _preparing = Future.value();
+  Future<void> _ending = Future.value();
 
   /// Only the song and whether it plays, for rows that highlight it.
   final ValueNotifier<NowPlaying> now = ValueNotifier((
@@ -120,6 +121,8 @@ class KodaPlayer extends ChangeNotifier {
   Future<void> play() async {
     if (_queue.current == null) return;
     if (_unloaded) return _load();
+    // Going back to the start after the last song would undo this.
+    await _ending;
     // Doesn't finish until playback stops, so it isn't awaited.
     unawaited(_audio.play());
   }
@@ -302,7 +305,7 @@ class KodaPlayer extends ChangeNotifier {
     // pressed. Handling it twice would undo that press.
     final completed = state.processingState == ProcessingState.completed;
     if (completed && !_completed && !_loading && !_unloaded) {
-      unawaited(_onCompleted());
+      _ending = _onCompleted();
     }
     _completed = completed;
     _changed();
